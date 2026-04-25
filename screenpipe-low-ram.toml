@@ -1,0 +1,36 @@
+# Screenpipe 优化配置 - 低内存版本
+# 使用方式: screenpipe --config ~/.screenpipe/screenpipe-low-ram.toml
+
+[advanced]
+# 帧率：降低到 5fps，大幅减少数据量
+fps = 5
+
+# 录制区域：只录主屏幕
+display_id = 0
+
+[ocr]
+# OCR 文字识别 - 关闭以节省内存
+enabled = false
+lang = ["en", "zh"]
+
+[audio]
+# 音频录制 - 如果不需要可以关闭
+enabled = false
+
+[db]
+# 数据库写入间隔（秒）- 减少频繁写入
+write_interval = 30
+
+[storage]
+# 数据保留天数 - 不要存储太久
+max_storage_days = 7
+
+# 每次写入的帧数批量大小 - 减小以控制内存
+batch_size = 10
+
+[performance]
+# 视频编码质量 0-100，越低越省空间
+quality = 50
+
+# 最大并发处理数
+max_concurrent_frames = 2
