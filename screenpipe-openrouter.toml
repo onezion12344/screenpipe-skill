@@ -20,12 +20,13 @@ enabled = false
 [llm]
 # OpenRouter 配置（通过 custom provider）
 # 模型选择：
+#   - microsoft/phi-4: 免费，小而强，推理速度快
 #   - google/gemini-2.0-flash-thinking: 免费，推理快
 #   - anthropic/claude-3.5-haiku: 免费，Claude 轻量版
 #   - deepseek/deepseek-r1: 免费，推理能力强
-#   - qwen/qwen-2.5-72b-instruct: 免费
+#   - qwen/qwen-2.5-72b-instruct: 免费，中文强
 provider = "custom"
-model = "google/gemini-2.0-flash-thinking"
+model = "microsoft/phi-4"
 base_url = "https://openrouter.ai/api/v1"
 api_key = "YOUR_OPENROUTER_API_KEY"
 
