@@ -1,0 +1,48 @@
+# Screenpipe 优化配置 - OpenRouter 免费模型版
+# 使用方式: screenpipe --config ~/.screenpipe/screenpipe-openrouter.toml
+
+[advanced]
+# 帧率：降低到 5fps，大幅减少数据量
+fps = 5
+
+# 录制区域：只录主屏幕
+display_id = 0
+
+[ocr]
+# OCR 文字识别 - 开启（配合 OpenRouter 免费模型）
+enabled = true
+lang = ["en", "zh"]
+
+[audio]
+# 音频录制 - 关闭节省资源
+enabled = false
+
+[llm]
+# OpenRouter 配置（通过 custom provider）
+# 模型选择：
+#   - google/gemini-2.0-flash-thinking: 免费，推理快
+#   - anthropic/claude-3.5-haiku: 免费，Claude 轻量版
+#   - deepseek/deepseek-r1: 免费，推理能力强
+#   - qwen/qwen-2.5-72b-instruct: 免费
+provider = "custom"
+model = "google/gemini-2.0-flash-thinking"
+base_url = "https://openrouter.ai/api/v1"
+api_key = "YOUR_OPENROUTER_API_KEY"
+
+[db]
+# 数据库写入间隔（秒）- 减少频繁写入
+write_interval = 30
+
+[storage]
+# 数据保留天数 - 不要存储太久
+max_storage_days = 7
+
+# 每次写入的帧数批量大小 - 减小以控制内存
+batch_size = 10
+
+[performance]
+# 视频编码质量 0-100，越低越省空间
+quality = 50
+
+# 最大并发处理数
+max_concurrent_frames = 2

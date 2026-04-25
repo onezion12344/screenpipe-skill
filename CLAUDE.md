@@ -60,6 +60,41 @@ curl "http://localhost:3030/api/audio_transcriptions?limit=50"
 curl "http://localhost:3030/api/frames?app_name=Chrome&limit=10"
 ```
 
+## AI Provider Configuration
+
+### OpenRouter (Recommended - Free Models)
+
+screenpipe supports OpenRouter via the "custom" provider:
+
+1. Get API key: https://openrouter.ai/keys
+2. Use config file: `screenpipe-openrouter.toml`
+3. Or set via UI: Settings → AI & Providers → Custom
+
+```toml
+[llm]
+provider = "custom"
+model = "google/gemini-2.0-flash-thinking"
+base_url = "https://openrouter.ai/api/v1"
+api_key = "YOUR_OPENROUTER_API_KEY"
+```
+
+### Free Models on OpenRouter
+
+| Model | Context | Best For |
+|-------|---------|-----------|
+| `google/gemini-2.0-flash-thinking` | 32K | Fast OCR, daily summaries |
+| `anthropic/claude-3.5-haiku` | 200K | Text understanding |
+| `deepseek/deepseek-r1` | 128K | Complex reasoning |
+| `qwen/qwen-2.5-72b-instruct` | 32K | Chinese OCR |
+
+### Other Providers
+
+| Provider | Config |
+|----------|--------|
+| OpenAI | `provider = "openai"`, set `OPENAI_API_KEY` |
+| Ollama | `provider = "native-ollama"` (localhost:11434) |
+| Screenpipe Cloud | `provider = "pi"` (default, uses Claude) |
+
 ## Agent Workflow
 
 1. **Check if screenpipe is running**
@@ -75,18 +110,20 @@ curl "http://localhost:3030/api/frames?app_name=Chrome&limit=10"
    - Look in `memories` table for AI-extracted key points
    - Query `ocr_text` for specific content you saw earlier
 
-## Important Notes
+## Memory Management
 
-- All data is **local only** - no cloud upload
-- Recordings are stored in `~/.screenpipe/data/`
-- Old data auto-deletes based on config (default: 7 days with low-ram config)
-- Memory usage should stay under 5GB with optimized config
+| Config | Memory Usage | OCR |
+|--------|--------------|-----|
+| Low-ram | 0.5-1 GB | ❌ |
+| OpenRouter | 1-3 GB | ✅ |
+
+Use watchdog script for automatic restarts when memory exceeds limits.
 
 ## Troubleshooting
 
 | Issue | Solution |
 |-------|----------|
-| API not responding | Check if screenpipe is running: `pgrep screenpipe` |
+| API not responding | Check if running: `pgrep screenpipe` |
 | Permission denied | Grant screen recording in System Settings |
-| High memory | Use low-ram config: `screenpipe --config ~/.screenpipe/screenpipe-low-ram.toml` |
-| No data | Check data directory exists: `ls ~/.screenpipe/data/` |
+| High memory | Use low-ram config or watchdog script |
+| No data | Check data dir: `ls ~/.screenpipe/data/` |
